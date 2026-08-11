@@ -13,18 +13,18 @@ class MomentTest {
 
         Moment moment = new Moment(1, "Un día en el parque", "descripción", Emotion.JOY, momentDate);
 
-        assertEquals(1, moment.id());
-        assertEquals("Un día en el parque", moment.title());
-        assertEquals("descripción", moment.description());
-        assertEquals(Emotion.JOY, moment.emotion());
-        assertEquals(momentDate, moment.momentDate());
+        assertEquals(1, moment.getId());
+        assertEquals("Un día en el parque", moment.getTitle());
+        assertEquals("descripción", moment.getDescription());
+        assertEquals(Emotion.JOY, moment.getEmotion());
+        assertEquals(momentDate, moment.getMomentDate());
     }
 
     @Test
     void shouldSetCreationDateAndModificationDateToToday() {
         Moment moment = new Moment(1, "título", "desc", Emotion.SADNESS, LocalDate.now());
 
-        assertEquals(LocalDate.now(), moment.creationDate());
-        assertEquals(LocalDate.now(), moment.modificationDate());
+        assertEquals(LocalDate.now(), moment.getCreationDate());
+        assertEquals(LocalDate.now(), moment.getModificationDate());
     }
 }

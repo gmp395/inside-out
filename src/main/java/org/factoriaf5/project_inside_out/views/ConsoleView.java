@@ -105,11 +105,11 @@ public class ConsoleView {
         System.out.println("\nLista de momentos vividos:");
         for (Moment moment : moments) {
             System.out.printf("%d. Ocurrio el: %s. Título: %s. Descripción: %s. Emoción: %s%n",
-                    moment.id(),
-                    moment.momentDate().format(ConsoleInputReader.getDateFormatter()),
-                    moment.title(),
-                    moment.description(),
-                    moment.emotion());
+                    moment.getId(),
+                    moment.getMomentDate().format(ConsoleInputReader.getDateFormatter()),
+                    moment.getTitle(),
+                    moment.getDescription(),
+                    moment.getEmotion());
         }
     }
 }

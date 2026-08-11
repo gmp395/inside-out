@@ -28,8 +28,8 @@ class MomentRepositoryImplTest {
         Moment first = repository.save("título 1", "desc 1", Emotion.JOY, LocalDate.of(2024, 5, 1));
         Moment second = repository.save("título 2", "desc 2", Emotion.SADNESS, LocalDate.of(2024, 6, 1));
 
-        assertEquals(1, first.id());
-        assertEquals(2, second.id());
+        assertEquals(1, first.getId());
+        assertEquals(2, second.getId());
     }
 
     @Test
@@ -53,7 +53,7 @@ class MomentRepositoryImplTest {
     void shouldDeleteMomentById() {
         Moment moment = repository.save("título", "desc", Emotion.JOY, LocalDate.of(2024, 5, 1));
 
-        boolean deleted = repository.deleteById(moment.id());
+        boolean deleted = repository.deleteById(moment.getId());
 
         assertTrue(deleted);
         assertTrue(repository.findAll().isEmpty());
@@ -77,7 +77,7 @@ class MomentRepositoryImplTest {
         List<Moment> found = repository.findByEmotion(emotion);
 
         assertEquals(1, found.size());
-        assertEquals(emotion, found.get(0).emotion());
+        assertEquals(emotion, found.get(0).getEmotion());
     }
 
     @Test

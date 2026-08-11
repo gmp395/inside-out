@@ -17,7 +17,7 @@ public class MomentRepositoryImpl implements MomentRepository {
     @Override
     public Moment save(String title, String description, Emotion emotion, LocalDate momentDate) {
         Moment moment = new Moment(nextId, title, description, emotion, momentDate);
-        moments.put(moment.id(), moment);
+        moments.put(moment.getId(), moment);
         nextId++;
         return moment;
     }
@@ -36,7 +36,7 @@ public class MomentRepositoryImpl implements MomentRepository {
     public List<Moment> findByEmotion(Emotion emotion) {
         List<Moment> result = new ArrayList<>();
         for (Moment moment : moments.values()) {
-            if (moment.emotion() == emotion) {
+            if (moment.getEmotion() == emotion) {
                 result.add(moment);
             }
         }
@@ -47,7 +47,7 @@ public class MomentRepositoryImpl implements MomentRepository {
     public List<Moment> findByDate(LocalDate date) {
         List<Moment> result = new ArrayList<>();
         for (Moment moment : moments.values()) {
-            if (moment.momentDate().equals(date)) {
+            if (moment.getMomentDate().equals(date)) {
                 result.add(moment);
             }
         }
@@ -58,7 +58,7 @@ public class MomentRepositoryImpl implements MomentRepository {
     public List<Moment> findByMonth(YearMonth yearMonth) {
         List<Moment> result = new ArrayList<>();
         for (Moment moment : moments.values()) {
-            if (YearMonth.from(moment.momentDate()).equals(yearMonth)) {
+            if (YearMonth.from(moment.getMomentDate()).equals(yearMonth)) {
                 result.add(moment);
             }
         }

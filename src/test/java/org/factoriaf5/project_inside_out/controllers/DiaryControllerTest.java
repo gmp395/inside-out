@@ -28,8 +28,8 @@ class DiaryControllerTest {
     void shouldAddMoment() {
         Moment moment = controller.addMoment("título", "desc", Emotion.JOY, LocalDate.of(2024, 5, 1));
 
-        assertEquals("título", moment.title());
-        assertEquals(1, moment.id());
+        assertEquals("título", moment.getTitle());
+        assertEquals(1, moment.getId());
     }
 
     @Test
@@ -46,7 +46,7 @@ class DiaryControllerTest {
     void shouldDeleteMoment() {
         Moment moment = controller.addMoment("título", "desc", Emotion.JOY, LocalDate.of(2024, 5, 1));
 
-        boolean deleted = controller.deleteMoment(moment.id());
+        boolean deleted = controller.deleteMoment(moment.getId());
 
         assertTrue(deleted);
         assertTrue(controller.listAllMoments().isEmpty());
