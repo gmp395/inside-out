@@ -44,7 +44,7 @@ class ConsoleViewTest {
 
     @Test
     void shouldShowGoodbyeMessageWhenExiting() {
-        runViewWithInput("5\n");
+        runViewWithInput("6\n");
 
         String output = outputCapture.toString(StandardCharsets.UTF_8);
         assertTrue(output.contains("Hasta la próxima"));
@@ -59,7 +59,7 @@ class ConsoleViewTest {
                 "descripción de prueba",
                 "1",
                 "2",
-                "5") + "\n";
+                "6") + "\n";
 
         runViewWithInput(simulatedInput);
 
@@ -70,7 +70,7 @@ class ConsoleViewTest {
 
     @Test
     void shouldShowMessageWhenNoMomentsToList() {
-        runViewWithInput("2\n5\n");
+        runViewWithInput("2\n6\n");
 
         String output = outputCapture.toString(StandardCharsets.UTF_8);
         assertTrue(output.contains("No hay momentos para mostrar"));
@@ -86,7 +86,7 @@ class ConsoleViewTest {
                 "1",
                 "3",
                 "1",
-                "5") + "\n";
+                "6") + "\n";
 
         runViewWithInput(simulatedInput);
 
@@ -96,7 +96,7 @@ class ConsoleViewTest {
 
     @Test
     void shouldShowErrorWhenDeletingNonExistentMoment() {
-        runViewWithInput("3\n999\n5\n");
+        runViewWithInput("3\n999\n6\n");
 
         String output = outputCapture.toString(StandardCharsets.UTF_8);
         assertTrue(output.contains("No existe ningún momento con ese identificador"));
@@ -113,7 +113,7 @@ class ConsoleViewTest {
                 "4",
                 "1",
                 "1",
-                "5") + "\n";
+                "6") + "\n";
 
         runViewWithInput(simulatedInput);
 
@@ -133,7 +133,7 @@ class ConsoleViewTest {
                 "2",
                 "1",
                 "01/05/2024",
-                "5") + "\n";
+                "6") + "\n";
 
         runViewWithInput(simulatedInput);
 
@@ -154,7 +154,7 @@ class ConsoleViewTest {
                 "2",
                 "5",
                 "2024",
-                "5") + "\n";
+                "6") + "\n";
 
         runViewWithInput(simulatedInput);
 
@@ -164,7 +164,7 @@ class ConsoleViewTest {
 
     @Test
     void shouldShowInvalidOptionMessage() {
-        runViewWithInput("9\n5\n");
+        runViewWithInput("9\n6\n");
 
         String output = outputCapture.toString(StandardCharsets.UTF_8);
         assertTrue(output.contains("Opción no válida"));

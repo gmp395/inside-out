@@ -35,16 +35,36 @@ public class Moment {
         return title;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+        this.modificationDate = LocalDate.now();
+    }
+
     public String getDescription() {
         return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+        this.modificationDate = LocalDate.now();
     }
 
     public Emotion getEmotion() {
         return emotion;
     }
 
+    public void setEmotion(Emotion emotion) {
+        this.emotion = emotion;
+        this.modificationDate = LocalDate.now();
+    }
+
     public LocalDate getMomentDate() {
         return momentDate;
+    }
+
+    public void setMomentDate(LocalDate momentDate) {
+        this.momentDate = momentDate;
+        this.modificationDate = LocalDate.now();
     }
 
     public LocalDate getCreationDate() {

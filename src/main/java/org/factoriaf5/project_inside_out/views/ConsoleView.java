@@ -11,9 +11,11 @@ public class ConsoleView {
 
     private final DiaryController controller;
     private final ConsoleInputReader input = new ConsoleInputReader();
+    private final MomentEditor momentEditor;
 
     public ConsoleView(DiaryController controller) {
         this.controller = controller;
+        this.momentEditor = new MomentEditor(input, controller);
     }
 
     public void start() {
@@ -26,7 +28,8 @@ public class ConsoleView {
                 case 2 -> listAllMoments();
                 case 3 -> deleteMoment();
                 case 4 -> filterMoments();
-                case 5 -> running = false;
+                case 5 -> momentEditor.edit();
+                case 6 -> running = false;
                 default -> System.out.println("Opción no válida.");
             }
         }
@@ -39,7 +42,8 @@ public class ConsoleView {
         System.out.println("2. Ver todos los momentos disponibles");
         System.out.println("3. Eliminar un momento");
         System.out.println("4. Filtrar los momentos");
-        System.out.println("5. Salir");
+        System.out.println("5. Modificar un momento");
+        System.out.println("6. Salir");
     }
 
     private void addMoment() {

@@ -12,6 +12,8 @@ public interface MomentRepository {
 
     List<Moment> findAll();
 
+    Moment findById(int id);
+
     boolean deleteById(int id);
 
     List<Moment> findByEmotion(Emotion emotion);

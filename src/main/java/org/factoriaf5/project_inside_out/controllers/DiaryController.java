@@ -38,4 +38,40 @@ public class DiaryController {
     public List<Moment> filterByMonth(YearMonth yearMonth) {
         return repository.findByMonth(yearMonth);
     }
+
+    public boolean editTitle(int id, String newTitle) {
+        Moment moment = repository.findById(id);
+        if (moment == null) {
+            return false;
+        }
+        moment.setTitle(newTitle);
+        return true;
+    }
+
+    public boolean editDescription(int id, String newDescription) {
+        Moment moment = repository.findById(id);
+        if (moment == null) {
+            return false;
+        }
+        moment.setDescription(newDescription);
+        return true;
+    }
+
+    public boolean editEmotion(int id, Emotion newEmotion) {
+        Moment moment = repository.findById(id);
+        if (moment == null) {
+            return false;
+        }
+        moment.setEmotion(newEmotion);
+        return true;
+    }
+
+    public boolean editMomentDate(int id, LocalDate newMomentDate) {
+        Moment moment = repository.findById(id);
+        if (moment == null) {
+            return false;
+        }
+        moment.setMomentDate(newMomentDate);
+        return true;
+    }
 }

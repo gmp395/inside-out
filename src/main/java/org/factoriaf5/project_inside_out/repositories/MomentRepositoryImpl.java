@@ -28,6 +28,11 @@ public class MomentRepositoryImpl implements MomentRepository {
     }
 
     @Override
+    public Moment findById(int id) {
+        return moments.get(id);
+    }
+
+    @Override
     public boolean deleteById(int id) {
         return moments.remove(id) != null;
     }
