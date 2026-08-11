@@ -1,0 +1,93 @@
+package org.factoriaf5.project_inside_out.controllers;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.List;
+import org.factoriaf5.project_inside_out.models.Emotion;
+import org.factoriaf5.project_inside_out.models.Moment;
+import org.factoriaf5.project_inside_out.repositories.MomentRepository;
+import org.factoriaf5.project_inside_out.repositories.MomentRepositoryImpl;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class DiaryControllerTest {
+
+    private DiaryController controller;
+
+    @BeforeEach
+    void setUp() {
+        MomentRepository repository = new MomentRepositoryImpl();
+        controller = new DiaryController(repository);
+    }
+
+    @Test
+    void shouldAddMoment() {
+        Moment moment = controller.addMoment("título", "desc", Emotion.JOY, LocalDate.of(2024, 5, 1));
+
+        assertEquals("título", moment.title());
+        assertEquals(1, moment.id());
+    }
+
+    @Test
+    void shouldListAllMoments() {
+        controller.addMoment("título 1", "desc 1", Emotion.JOY, LocalDate.of(2024, 5, 1));
+        controller.addMoment("título 2", "desc 2", Emotion.SADNESS, LocalDate.of(2024, 6, 1));
+
+        List<Moment> all = controller.listAllMoments();
+
+        assertEquals(2, all.size());
+    }
+
+    @Test
+    void shouldDeleteMoment() {
+        Moment moment = controller.addMoment("título", "desc", Emotion.JOY, LocalDate.of(2024, 5, 1));
+
+        boolean deleted = controller.deleteMoment(moment.id());
+
+        assertTrue(deleted);
+        assertTrue(controller.listAllMoments().isEmpty());
+    }
+
+    @Test
+    void shouldReturnFalseWhenDeletingNonExistentMoment() {
+        boolean deleted = controller.deleteMoment(999);
+
+        assertFalse(deleted);
+    }
+
+    @Test
+    void shouldFilterMomentsByEmotion() {
+        controller.addMoment("título 1", "desc 1", Emotion.JOY, LocalDate.of(2024, 5, 1));
+        controller.addMoment("título 2", "desc 2", Emotion.SADNESS, LocalDate.of(2024, 6, 1));
+
+        List<Moment> joyMoments = controller.filterByEmotion(Emotion.JOY);
+
+        assertEquals(1, joyMoments.size());
+    }
+
+    @Test
+    void shouldFilterMomentsByExactDate() {
+        LocalDate date = LocalDate.of(2024, 5, 1);
+        controller.addMoment("título 1", "desc 1", Emotion.JOY, date);
+        controller.addMoment("título 2", "desc 2", Emotion.SADNESS, LocalDate.of(2024, 6, 1));
+
+        List<Moment> found = controller.filterByExactDate(date);
+
+        assertEquals(1, found.size());
+    }
+
+    @Test
+    void shouldFilterMomentsByMonth() {
+        controller.addMoment("título 1", "desc 1", Emotion.JOY, LocalDate.of(2024, 5, 1));
+        controller.addMoment("título 2", "desc 2", Emotion.JOY, LocalDate.of(2024, 5, 20));
+        controller.addMoment("título 3", "desc 3", Emotion.SADNESS, LocalDate.of(2024, 6, 1));
+
+        List<Moment> mayMoments = controller.filterByMonth(YearMonth.of(2024, 5));
+
+        assertEquals(2, mayMoments.size());
+    }
+}
