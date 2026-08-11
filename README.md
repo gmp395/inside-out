@@ -1,173 +1,131 @@
-# Project Inside Out
+# Mi Diario — Project Inside Out
 
-## Instrucciones
-Se os ha encargado la creación de una aplicación de consola con la cual el usuario podrá gestionar momentos vividos, Mi Diario. Cada momento tendrá una emoción asignada junto con la fecha de cuando ocurrio.
+Aplicación de consola en Java para gestionar "momentos vividos": experiencias personales con una emoción asociada y una fecha. Permite añadir, listar, eliminar, filtrar, modificar y exportar momentos a CSV, además de proteger el acceso con contraseña.
 
-Cada momento vivído tendrá un identificador, un título, una descripción, una emoción, fecha del momento, fecha de creación, fecha de modificación.
+## Índice
 
-Listado de emociones:
-1. Alegría
-2. Tristeza
-3. Ira
-4. Asco
-5. Miedo
-6. Ansiedad
-7. Envidia
-8. Vergüenza
-9. Aburrimiento
-10. Nostalgia
+- [Descripción](#descripción)
+- [Pre-requisitos](#pre-requisitos)
+- [Instalación](#instalación)
+- [Historias de usuario](#historias-de-usuario)
+- [Tests y cobertura](#tests-y-cobertura)
+- [Diagramas UML](#diagramas-uml)
+- [Autora](#autora)
 
-Por cada historia de usuario se deberán redactar los criterios de aceptación.
+## Descripción
 
----
+"Mi Diario" permite al usuario registrar momentos vividos con título, descripción, emoción, fecha del momento, fecha de creación y fecha de modificación. Cada momento se puede consultar, filtrar por emoción o fecha, modificar, eliminar y exportar a un archivo CSV. El acceso a la aplicación está protegido por contraseña.
+
+El proyecto sigue una arquitectura MVC (modelos, repositorios, controladores, vistas) y aplica principios SOLID, con una cobertura de tests superior al 70% verificada con JaCoCo.
+
+## Pre-requisitos
+
+- Java 21
+- Maven
+
+## Instalación
+
+1. Clona el repositorio:
+```bash
+   git clone https://github.com/gmp395/pi-java-inside-out.git
+   cd pi-java-inside-out
+```
+2. Compila el proyecto:
+```bash
+   mvn clean install
+```
+3. Ejecuta la aplicación desde VS Code: abre `App.java` (`src/main/java/org/factoriaf5/project_inside_out/App.java`) y pulsa el botón "Run" que aparece sobre el método `main`.
 
 ## Historias de usuario
-1. COMO usuario QUIERO añadir un momento vivido PARA poder visualisarlo cuando lo necesite recordar
 
-2. COMO usuario QUIERO recuperar la lista de lo momentos vividos registrados PARA poder repasarlos
+- Añadir un momento vivido
+- Ver todos los momentos disponibles
+- Eliminar un momento
+- Filtrar momentos por emoción o por fecha (exacta o mes)
+- Modificar un dato de un momento (título, descripción, emoción o fecha)
+- Exportar los momentos a un archivo CSV
+- Acceso protegido por contraseña
 
-3. COMO usuario QUIERO suprimir un momento vivido PARA evitar duplicados y mantener la lista de momentos organizada
+## Tests y cobertura
 
-4. COMO usuario QUIERO obtener los momentos vividos según su emoción PARA poder visualizarlos
+El proyecto cuenta con 55 tests (JUnit 5), superando el 70% de cobertura exigido, verificado con JaCoCo.
 
-5. COMO usuario QUIERO obtener los momentos vividos en un mes determinado
+[![Tests pasando](screenshots/01-tests-passing.png)](screenshots/01-tests-passing.png)
 
-6. COMO usuario QUIERO salir del programa PARA poder iniciar otro
+## Diagramas UML
 
----
+### Diagrama de clases
 
-## Ejemplo de interacción con la consola
+```mermaid
+classDiagram
+    class Moment {
+        -int id
+        -String title
+        -String description
+        -Emotion emotion
+        -LocalDate momentDate
+        -LocalDate creationDate
+        -LocalDate modificationDate
+        +getId() int
+        +getTitle() String
+        +setTitle(String)
+        +getDescription() String
+        +setDescription(String)
+        +getEmotion() Emotion
+        +setEmotion(Emotion)
+        +getMomentDate() LocalDate
+        +setMomentDate(LocalDate)
+    }
 
-```
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 1
+    class MomentRepository {
+        <<interface>>
+        +save(...) Moment
+        +findAll() List~Moment~
+        +findById(int) Moment
+        +deleteById(int) boolean
+        +findByEmotion(Emotion) List~Moment~
+        +findByDate(LocalDate) List~Moment~
+        +findByMonth(YearMonth) List~Moment~
+    }
 
-Ingrese el título: Un día en el parque de atracciones
-Ingresa la fecha (dd/mm/year): 01/05/2024
-Ingrese la descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus.
+    class MomentRepositoryImpl {
+        -Map~Integer, Moment~ moments
+    }
 
-Selecciona una emoción:
-1. Alegría
-2. Tristeza
-3. Ira
-4. Asco
-5. Miedo
-6. Ansiedad
-7. Envidia
-8. Vergüenza
-9. Aburrimiento
-10. Nostalgia
-Ingrese su opción: 1
-Momento vivído añadido correctamente.
+    class DiaryController {
+        -MomentRepository repository
+        -MomentCsvExporter csvExporter
+        +addMoment(...) Moment
+        +editTitle(int, String) boolean
+        +exportToCsv(String) boolean
+    }
 
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 2
+    class ConsoleView {
+        -MomentEditor momentEditor
+        +start()
+    }
 
-Lista de momentos vividos:
-1. Ocurrio el: 01/01/2024. Título: Un día en el parque de atracciones. Descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus. Emoción: Alegría
+    class MomentEditor {
+        +edit()
+    }
 
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 3
+    class PasswordGate {
+        -String CORRECT_PASSWORD
+        +authenticate() boolean
+    }
 
-Ingresa el identificador del momento: 1
-Momento vivído eliminado correctamente.
+    class MomentCsvExporter {
+        +export(List~Moment~, String)
+    }
 
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 4
-
-Filtar por ...:
-1. Emoción
-2. Fecha
-Ingrese una opción: 1
-
-Selecciona una emoción:
-1. Alegría
-2. Tristeza
-3. Ira
-4. Asco
-5. Miedo
-6. Ansiedad
-7. Envidia
-8. Vergüenza
-9. Aburrimiento
-10. Nostalgia
-Ingrese su opción: 1
-
-Lista de momentos vividos:
-1. Ocurrio el: 01/01/2024. Título: Un día en el parque de atracciones. Descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus. Emoción: Alegría
-
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 4
-
-Filtrar por ...:
-1. Emoción
-2. Fecha
-Ingrese una opción: 2
-
-Ingrese la fecha (dd/mm/year): 01/01/2024
-
-Lista de momentos vividos:
-1. Ocurrio el: 01/01/2024. Título: Un día en el parque de atracciones. Descripción: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros vel massa scelerisque convallis interdum ut purus. Emoción: Alegría
-
-My diario:
-1. Añadir momento
-2. Ver todos los momentos disponibles
-3. Eliminar un momento
-4. Filtrar los momentos
-5. Salir
-Seleccione una opción: 5
-
-Hasta la próxima!!!
+    MomentRepositoryImpl ..|> MomentRepository
+    DiaryController --> MomentRepository
+    DiaryController --> MomentCsvExporter
+    ConsoleView --> DiaryController
+    ConsoleView --> MomentEditor
+    MomentEditor --> DiaryController
 ```
 
----
+## Autora
 
-## Refinamiento (Proximamente)
-
----
-
-## 🏁 Rúbrica de evaluación
-- <strong>Interfaz de usuario</strong>
-    - La interfaz de usuario permite añadir (10%)
-    - La interfaz de usuario permite visualizar todos los momentos (10%)
-    - La interfaz de usuario permite eliminar un momento (10%)
-    - La interfaz de usuario permite filtrar por emoción (10%)
-    - La interfaz de usuario permite filtrar por fecha (10%)
-
-- <strong>Persistencia de datos</strong>
-    - Se hace un uso adecuado de la interface Map\<E>. (10%)
-
-- <strong>Código y Buenas Prácticas</strong>
-    - Tests de cobertura mínimo un 70% (10%)
-    - El código está bien estructurado (10%)
-    - Correcta separación de responsabiidades. S de "SOLID" (10%)
-
-- Documentación: Readme debidamente trabajado (10%)
-
-- Si el programa presenta errores de compilación se calificará el proyecto con 0 pts
-
+Gema Miguel— [github.com/gmp395](https://github.com/gmp395)
