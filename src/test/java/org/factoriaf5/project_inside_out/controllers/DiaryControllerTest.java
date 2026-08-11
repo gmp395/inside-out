@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -13,6 +16,7 @@ import org.factoriaf5.project_inside_out.repositories.MomentRepository;
 import org.factoriaf5.project_inside_out.repositories.MomentRepositoryImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class DiaryControllerTest {
 
@@ -89,5 +93,17 @@ class DiaryControllerTest {
         List<Moment> mayMoments = controller.filterByMonth(YearMonth.of(2024, 5));
 
         assertEquals(2, mayMoments.size());
+    }
+
+    @Test
+    void shouldExportToCsv(@TempDir Path tempDir) throws IOException {
+        controller.addMoment("título", "desc", Emotion.JOY, LocalDate.of(2024, 5, 1));
+        Path csvFile = tempDir.resolve("momentos.csv");
+
+        boolean exported = controller.exportToCsv(csvFile.toString());
+
+        assertTrue(exported);
+        List<String> lines = Files.readAllLines(csvFile);
+        assertEquals(2, lines.size());
     }
 }
