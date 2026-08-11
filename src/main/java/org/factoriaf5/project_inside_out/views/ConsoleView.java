@@ -2,20 +2,32 @@ package org.factoriaf5.project_inside_out.views;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.factoriaf5.project_inside_out.controllers.DiaryController;
 import org.factoriaf5.project_inside_out.models.Emotion;
 import org.factoriaf5.project_inside_out.models.Moment;
 
 public class ConsoleView {
 
+    private static final int EXIT_OPTION = 7;
+
     private final DiaryController controller;
     private final ConsoleInputReader input = new ConsoleInputReader();
     private final MomentEditor momentEditor;
+    private final Map<Integer, Runnable> actions = new LinkedHashMap<>();
 
     public ConsoleView(DiaryController controller) {
         this.controller = controller;
         this.momentEditor = new MomentEditor(input, controller);
+
+        actions.put(1, this::addMoment);
+        actions.put(2, this::listAllMoments);
+        actions.put(3, this::deleteMoment);
+        actions.put(4, this::filterMoments);
+        actions.put(5, momentEditor::edit);
+        actions.put(6, this::exportToCsv);
     }
 
     public void start() {
@@ -23,17 +35,22 @@ public class ConsoleView {
         while (running) {
             showMenu();
             int option = input.readInt("Seleccione una opción: ");
-            switch (option) {
-                case 1 -> addMoment();
-                case 2 -> listAllMoments();
-                case 3 -> deleteMoment();
-                case 4 -> filterMoments();
-                case 5 -> momentEditor.edit();
-                case 6 -> running = false;
-                default -> System.out.println("Opción no válida.");
+            if (option == EXIT_OPTION) {
+                running = false;
+            } else {
+                runAction(option);
             }
         }
         System.out.println("Hasta la próxima!!!");
+    }
+
+    private void runAction(int option) {
+        Runnable action = actions.get(option);
+        if (action != null) {
+            action.run();
+        } else {
+            System.out.println("Opción no válida.");
+        }
     }
 
     private void showMenu() {
@@ -43,7 +60,8 @@ public class ConsoleView {
         System.out.println("3. Eliminar un momento");
         System.out.println("4. Filtrar los momentos");
         System.out.println("5. Modificar un momento");
-        System.out.println("6. Salir");
+        System.out.println("6. Exportar a CSV");
+        System.out.println("7. Salir");
     }
 
     private void addMoment() {
@@ -99,6 +117,13 @@ public class ConsoleView {
         } else {
             System.out.println("Opción no válida.");
         }
+    }
+
+    private void exportToCsv() {
+        boolean exported = controller.exportToCsv("momentos.csv");
+        System.out.println(exported
+                ? "Momentos exportados correctamente a momentos.csv."
+                : "Ha ocurrido un error al exportar los momentos.");
     }
 
     private void printMoments(List<Moment> moments) {

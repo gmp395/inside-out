@@ -1,8 +1,10 @@
 package org.factoriaf5.project_inside_out.controllers;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
+import org.factoriaf5.project_inside_out.export.MomentCsvExporter;
 import org.factoriaf5.project_inside_out.models.Emotion;
 import org.factoriaf5.project_inside_out.models.Moment;
 import org.factoriaf5.project_inside_out.repositories.MomentRepository;
@@ -10,6 +12,7 @@ import org.factoriaf5.project_inside_out.repositories.MomentRepository;
 public class DiaryController {
 
     private final MomentRepository repository;
+    private final MomentCsvExporter csvExporter = new MomentCsvExporter();
 
     public DiaryController(MomentRepository repository) {
         this.repository = repository;
@@ -73,5 +76,14 @@ public class DiaryController {
         }
         moment.setMomentDate(newMomentDate);
         return true;
+    }
+
+ public boolean exportToCsv(String filePath) {
+        try {
+            csvExporter.export(repository.findAll(), filePath);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 }
