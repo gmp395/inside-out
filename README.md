@@ -18,6 +18,10 @@ Aplicación de consola en Java para gestionar "momentos vividos": experiencias p
 
 El proyecto sigue una arquitectura MVC (modelos, repositorios, controladores, vistas) y aplica principios SOLID, con una cobertura de tests superior al 70% verificada con JaCoCo.
 
+## Capturas
+
+[![Menú principal](screenshots/02-menu-principal.png)](screenshots/02-menu-principal.png)
+
 ## Pre-requisitos
 
 - Java 21
