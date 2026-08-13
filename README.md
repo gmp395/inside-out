@@ -5,6 +5,7 @@ Aplicación de consola en Java para gestionar "momentos vividos": experiencias p
 ## Índice
 
 - [Descripción](#descripción)
+- [Capturas](#capturas)
 - [Pre-requisitos](#pre-requisitos)
 - [Instalación](#instalación)
 - [Historias de usuario](#historias-de-usuario)
@@ -132,4 +133,4 @@ classDiagram
 
 ## Autora
 
-Gema Miguel— [github.com/gmp395](https://github.com/gmp395)
+Gema Miguel — [github.com/gmp395](https://github.com/gmp395)
