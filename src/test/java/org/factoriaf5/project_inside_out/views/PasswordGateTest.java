@@ -37,14 +37,14 @@ class PasswordGateTest {
 
     @Test
     void shouldAuthenticateOnFirstCorrectAttempt() {
-        PasswordGate gate = gateWithInput("diario2024\n");
+        PasswordGate gate = gateWithInput("diario2026\n");
 
         assertTrue(gate.authenticate());
     }
 
     @Test
     void shouldAuthenticateAfterRetry() {
-        PasswordGate gate = gateWithInput("contraseñaMala\ndiario2024\n");
+        PasswordGate gate = gateWithInput("contraseñaMala\ndiario2026\n");
 
         assertTrue(gate.authenticate());
     }

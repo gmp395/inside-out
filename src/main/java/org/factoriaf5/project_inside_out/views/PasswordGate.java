@@ -2,7 +2,7 @@ package org.factoriaf5.project_inside_out.views;
 
 public class PasswordGate {
 
-    private static final String CORRECT_PASSWORD = "diario2024";
+    private static final String CORRECT_PASSWORD = "diario2026";
     private static final int MAX_ATTEMPTS = 3;
 
     private final ConsoleInputReader input;
