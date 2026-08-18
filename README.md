@@ -8,6 +8,7 @@ Aplicación de consola en Java para gestionar "momentos vividos": experiencias p
 - [Pre-requisitos](#pre-requisitos)
 - [Instalación](#instalación)
 - [Historias de usuario](#historias-de-usuario)
+- [Gestión en Jira](#gestión-en-jira)
 - [Tests y cobertura](#tests-y-cobertura)
 - [Diagramas UML](#diagramas-uml)
 - [Presentación](#presentación)
@@ -45,6 +46,11 @@ El proyecto sigue una arquitectura MVC (modelos, repositorios, controladores, vi
 - Modificar un dato de un momento (título, descripción, emoción o fecha)
 - Exportar los momentos a un archivo CSV
 - Acceso protegido por contraseña
+
+  ## Gestión en Jira
+Las historias de usuario se han cargado también en un proyecto Scrum de Jira para su seguimiento.
+
+[![Backlog en Jira](screenshots/03-jira-backlog.png)](screenshots/03-jira-backlog.png)
 
 ## Tests y cobertura
 El proyecto cuenta con 55 tests (JUnit 5), superando el 70% de cobertura exigido, verificado con JaCoCo.
