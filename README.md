@@ -29,8 +29,8 @@ El proyecto sigue una arquitectura MVC (modelos, repositorios, controladores, vi
 ## Instalación
 1. Clona el repositorio:
 ```bash
-   git clone https://github.com/gmp395/pi-java-inside-out.git
-   cd pi-java-inside-out
+   git clone https://github.com/gmp395/inside-out.git
+   cd inside-out
 ```
 2. Compila el proyecto:
 ```bash
